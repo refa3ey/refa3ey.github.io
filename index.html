@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilal Alrifai — Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for a computer science student working in AI/ML and web development. Visitors browse featured projects with screenshots, skills, certificates and contact details. Styled like a clean engineering datasheet in cobalt blue and white, with a dark mode. Also known as a developer portfolio, personal website or online CV.">
+<meta name="description" content="Bilal Alrifai — CS student at MUST (2027). AI/ML and web developer. Projects in computer vision, full-stack web and desktop software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, exact, student-engineer: facts and shipped work, no fluff.
+   IDEA: a product datasheet, where the engineer is the product and each project is a spec panel.
+   PICTURE: cobalt title strip with portrait + a dense row of spec readouts; real app screenshots as figures.
+   COLOUR and TYPE: cobalt #1240e0 strip, white, black, pale #eef2ff zones; night #0a0d18. Space Grotesk 600 + Inter.
+   LAYOUT: narrow title strip, then exact panels in grids sharing one baseline; stacks below 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5164,#9aa3bb);
+--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d6ddf5,#232b4a);--cob:#1240e0;--cobInk:light-dark(#1240e0,#7d9bff);--card:light-dark(#fff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px}
+a{color:var(--cobInk)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.zone{background:var(--zone)}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .logo{font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--zone)}
+
+/* hero */
+.hero{background:var(--cob);color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px) 0}
+.hero .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.portrait{width:clamp(150px,18vw,230px);height:auto;aspect-ratio:1;border-radius:20px;object-fit:cover;border:4px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(0,0,30,.35)}
+.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em}
+.hero .role{font:500 clamp(18px,2vw,23px)/1.35 "Space Grotesk",sans-serif;margin:14px 0 0;opacity:.95}
+.hero .lede{max-width:62ch;margin:14px 0 0;color:#dfe6ff;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid #fff;cursor:pointer}
+.btn.solid{background:#fff;color:var(--cob)}.btn.ghost{background:transparent;color:#fff}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0}
+.spec{padding:22px clamp(16px,2vw,28px);border-right:1px solid var(--line)}
+.spec:last-child{border-right:0}
+.spec b{display:block;font:600 clamp(26px,3vw,38px)/1 "Space Grotesk",sans-serif;color:var(--cobInk);white-space:nowrap}
+.spec span{display:block;margin-top:8px;color:var(--mute);font-size:14px;line-height:1.4}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{margin:14px 0 0;max-width:68ch;font-size:17px}
+.facts{background:var(--zone);border-radius:14px;padding:6px 22px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts div:last-child{border:0}.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600;text-align:right}
+
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{margin:0;color:var(--mute);max-width:52ch}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.gallery{background:#111;position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
+.slides img{width:100%;height:auto;display:block;flex:1;object-fit:contain;background:#f4f5f8}
+.slides figcaption{color:#cfd6ea;font-size:13px;padding:10px 16px}
+.gnav{position:absolute;right:12px;bottom:6px;display:flex;gap:6px}
+.gnav button{width:44px;height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.gnav button:hover,.gnav button:focus-visible{background:var(--cob);outline:none}
+.fbody{padding:clamp(22px,3vw,36px)}
+.badge{display:inline-block;background:var(--cob);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.fbody p{margin:10px 0 0}
+.fbody ul,.card ul{margin:12px 0 0;padding-left:18px}.fbody li,.card li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;background:var(--zone);border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.links2{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-weight:600;font-size:15px}
+.links2 a{display:inline-flex;align-items:center;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .shot{background:#f4f5f8;border-bottom:1px solid var(--line)}
+.card .shot img{width:100%;display:block}
+.card .shot.pair{display:grid;grid-template-columns:1fr;background:#000}
+.card .in{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.card p{margin:8px 0 0;color:var(--mute)}
+.card .tags{margin-top:auto;padding-top:16px}
+.metric{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.metric div{background:var(--zone);border-radius:10px;padding:8px 14px}
+.metric b{font:600 22px "Space Grotesk",sans-serif;color:var(--cobInk)}
+.metric span{display:block;font-size:13px;color:var(--mute)}
+.small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.small .card .in{padding:22px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.skills div{padding:24px;border-right:1px solid var(--line)}
+.skills div:last-child{border-right:0}
+.skills h3{font-size:17px;color:var(--cobInk);margin-bottom:12px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.skills li:last-child{border:0}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cert{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cert .ic{width:56px;height:56px;border-radius:12px;background:var(--cob);color:#fff;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.cert h3{font-size:17px;line-height:1.3}
+.cert p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.cert a{font-size:14px;font-weight:600}
+
+/* contact */
+.contact{background:var(--cob);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact p{color:#dfe6ff;max-width:52ch;font-size:17px}
+.clist{display:grid;gap:10px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 16px;flex-wrap:wrap}
+.crow small{display:block;color:#bfccff;font-size:13px}
+.crow strong{font-weight:600;overflow-wrap:anywhere}
+.crow a,.crow button{color:#fff;font:600 14px Inter,sans-serif;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:8px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}
+.crow a:hover,.crow button:hover,.crow a:focus-visible,.crow button:focus-visible{background:#fff;color:var(--cob);outline:none}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+ .feature,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .small{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skills div:nth-child(2){border-right:0}.skills div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spec:nth-child(2){border-right:0}.spec:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+ nav .links{display:none}
+ .hero .top{grid-template-columns:minmax(0,1fr)}
+ .grid,.small,.certs,.skills{grid-template-columns:minmax(0,1fr)}
+ .skills div{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top">Bilal Alrifai</a>
+  <div class="links">
+   <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="top">
+   <img class="portrait" src="img/bilal.jpg" alt="Portrait of Bilal Mahmoud Alrifai" width="230" height="230">
+   <div>
+    <h1>Bilal Mahmoud Alrifai</h1>
+    <p class="role">AI/ML &amp; Web Developer · Computer Science @ MUST</p>
+    <p class="lede">I build things that work outside the classroom: computer-vision models in PyTorch, full-stack web apps in Node.js, and desktop software that a real MMA academy uses every day.</p>
+    <div class="cta">
+     <a class="btn solid" href="#projects">See my work</a>
+     <a class="btn ghost" href="https://github.com/refa3ey" target="_blank" rel="noopener">GitHub</a>
+     <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+   </div>
+  </div>
+  <div class="specs" aria-label="Highlights">
+   <div class="spec"><b>97.8%</b><span>accuracy on Arabic plate characters (custom CNN)</span></div>
+   <div class="spec"><b>1 client</b><span>software shipped and running at a live MMA gym</span></div>
+   <div class="spec"><b>4 certs</b><span>ML, deep learning (PyTorch) and web development</span></div>
+   <div class="spec"><b>2027</b><span>B.Sc. Computer Science, expected graduation</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <h2>About me</h2>
+   <p>I'm a Computer Science student at Misr University for Science and Technology (MUST) in Cairo, graduating in 2027. I work across two areas I love: <strong>machine learning</strong>, especially computer vision, and <strong>web development</strong>.</p>
+   <p>My favourite project so far wasn't for a grade. A Cairo MMA academy needed software to manage members, coaches and session plans, so I built it, shipped it with a one-click installer, and kept improving it through eight releases based on the manager's feedback. That taught me what matters to real users: reliability, clear screens, and listening.</p>
+   <p>I'm looking for an <strong>internship or junior role in AI/ML or web development</strong> where I can ship real features and learn from a strong team.</p>
+  </div>
+  <dl class="facts">
+   <div><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+   <div><dt>University</dt><dd>MUST, B.Sc. Computer Science</dd></div>
+   <div><dt>Graduation</dt><dd>2027</dd></div>
+   <div><dt>Focus</dt><dd>AI/ML · Web development</dd></div>
+   <div><dt>Languages</dt><dd>Arabic (native), English (C1)</dd></div>
+   <div><dt>Open to</dt><dd>Internships · Junior roles · Remote</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="band zone" id="projects">
+ <div class="wrap">
+  <div class="head">
+   <h2>Selected projects</h2>
+   <p>Real code and real results. Most of it is on GitHub.</p>
+  </div>
+
+  <article class="feature">
+   <div class="gallery">
+    <div class="slides" id="slides" tabindex="0" aria-label="UFA screenshots">
+     <figure><img src="img/ufa-dashboard.jpg" alt="UFA analytics dashboard with revenue, member growth, plan distribution and sessions charts" loading="lazy"><figcaption>Analytics dashboard: revenue, growth, plans, weekly sessions</figcaption></figure>
+     <figure><img src="img/ufa-members.jpg" alt="UFA member management screen with coach plans, sessions left and expiry status" loading="lazy"><figcaption>Members: coach plans, sessions left, expiry and status colours</figcaption></figure>
+     <figure><img src="img/ufa-login.jpg" alt="UFA sign-in screen" loading="lazy"><figcaption>Secure sign-in (BCrypt-hashed passwords)</figcaption></figure>
+    </div>
+    <div class="gnav"><button type="button" id="prev" aria-label="Previous screenshot">‹</button><button type="button" id="next" aria-label="Next screenshot">›</button></div>
+   </div>
+   <div class="fbody">
+    <span class="badge">Shipped to a real client</span>
+    <h3>UFA, Ultimate Fight Academy management system</h3>
+    <p>Desktop app for an MMA academy in Cairo. It handles members, coaches, coach-based session plans, payments, product sales and reports.</p>
+    <ul>
+     <li>Session plans with expiry rules: renewing early tops up sessions, renewing late resets them</li>
+     <li>Analytics dashboard, Excel export, monthly PDF reports and QR member cards</li>
+     <li>Embedded SQLite and a one-click installer, so no database server or admin rights are needed</li>
+     <li>8 releases delivered from the manager's feedback</li>
+    </ul>
+    <div class="tags"><span>C#</span><span>.NET</span><span>WinForms</span><span>SQLite</span><span>BCrypt</span><span>EPPlus</span><span>PdfSharp</span><span>Inno Setup</span></div>
+    <div class="links2"><a href="https://github.com/refa3ey/UFA-Ultimate-Fight-Academy" target="_blank" rel="noopener">View code on GitHub →</a></div>
+   </div>
+  </article>
+
+  <div class="grid">
+   <article class="card">
+    <div class="shot pair"><img src="img/plate-result.jpg" alt="Segmented Arabic characters on an Egyptian license plate with predicted labels" loading="lazy"><img src="img/plate-training.jpg" alt="Training loss falling and test accuracy rising to about 98 percent over 20 epochs" loading="lazy"></div>
+    <div class="in">
+     <h3>Egyptian license plate recognition</h3>
+     <p>End-to-end pipeline that finds a plate, splits out each Arabic character, and classifies it with a custom CNN.</p>
+     <div class="metric"><div><b>97.8%</b><span>test accuracy</span></div><div><b>Arabic</b><span>letters &amp; digits</span></div></div>
+     <ul>
+      <li>OpenCV preprocessing: Otsu and adaptive thresholding, morphology, contour segmentation</li>
+      <li>Data augmentation and labelling tools built for the EALPR dataset</li>
+     </ul>
+     <div class="tags"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>CNN</span><span>Computer vision</span></div>
+     <div class="links2"><a href="https://github.com/refa3ey/Egyptian-License-plate" target="_blank" rel="noopener">View code on GitHub →</a></div>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="shot"><img src="img/library.jpg" alt="Library management system books screen with search, table and new-book form" loading="lazy"></div>
+    <div class="in">
+     <h3>Library management system</h3>
+     <p>Desktop system for books, students, issue and return, fines and reports, with admin and sub-admin roles.</p>
+     <ul>
+      <li>"Find online": fills in book details from an ISBN using the Open Library API</li>
+      <li>Async data layer that updates the SQL Server schema on its own</li>
+     </ul>
+     <div class="tags"><span>C#</span><span>WinForms</span><span>SQL Server</span><span>REST API</span></div>
+    </div>
+   </article>
+  </div>
+
+  <div class="small">
+   <article class="card"><div class="in">
+    <h3>Soi, natural makeup e-commerce</h3>
+    <p>Full-stack online store with a cart, orders, user accounts and an admin dashboard with product image uploads.</p>
+    <ul><li>bcrypt passwords, CSRF protection, MongoDB sessions</li><li>Role-based admin routes, server-side validation</li></ul>
+    <div class="tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>EJS</span></div>
+   </div></article>
+   <article class="card"><div class="in">
+    <h3>GYM PRO</h3>
+    <p>Gym management app with QR-code check-in, a full-screen kiosk mode, and an analytics dashboard.</p>
+    <ul><li>QR member cards, attendance tracking, revenue and peak-hour charts</li></ul>
+    <div class="tags"><span>C#</span><span>.NET</span><span>SQL</span><span>QRCoder</span></div>
+    <div class="links2"><a href="https://github.com/refa3ey/GYM-Management-System" target="_blank" rel="noopener">GitHub →</a></div>
+   </div></article>
+   <article class="card"><div class="in">
+    <h3>Multi-branch enterprise network</h3>
+    <p>Four-branch network in Cisco Packet Tracer using star, ring, full-mesh and tree topologies.</p>
+    <ul><li>OSPF across a WAN ring with automatic failover, plus DHCP for each branch</li></ul>
+    <div class="tags"><span>Cisco</span><span>OSPF</span><span>DHCP</span><span>Subnetting</span></div>
+   </div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <div class="head"><h2>Skills</h2><p>Tools I've used in the projects above.</p></div>
+  <div class="skills">
+   <div><h3>AI / ML</h3><ul><li>Python</li><li>PyTorch</li><li>Scikit-learn</li><li>OpenCV</li><li>CNNs &amp; neural networks</li><li>Image processing</li></ul></div>
+   <div><h3>Web</h3><ul><li>JavaScript</li><li>Node.js &amp; Express</li><li>MongoDB</li><li>HTML &amp; CSS</li><li>EJS, REST APIs</li><li>Shopify</li></ul></div>
+   <div><h3>Software</h3><ul><li>C# &amp; .NET</li><li>C++</li><li>Java (basics)</li><li>SQL Server &amp; SQLite</li><li>OOP &amp; layered design</li><li>Git &amp; GitHub</li></ul></div>
+   <div><h3>Also</h3><ul><li>Figma (UI/UX)</li><li>Networking (Cisco, OSPF)</li><li>Installers &amp; deployment</li><li>Client communication</li><li>Arabic &amp; English (C1)</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band zone" id="certificates">
+ <div class="wrap">
+  <div class="head"><h2>Certificates</h2><p>Completed in 2026, about 130 hours of coursework in total.</p></div>
+  <div class="certs">
+   <div class="cert"><div class="ic">ML</div><div><h3>Machine Learning A-Z: ML, DL, AI with AWS, Python &amp; R</h3><p>Udemy · Kirill Eremenko &amp; Hadelin de Ponteves · 49.5 hours · Oct 2026</p><a href="https://ude.my/UC-627aaca8-825c-4c3e-8e44-7d4edb4591c7" target="_blank" rel="noopener">Verify →</a></div></div>
+   <div class="cert"><div class="ic">DL</div><div><h3>Become a Deep Learning Engineer: Introduction to PyTorch</h3><p>Simplilearn SkillUp · Oct 2026 · Code 10825001</p></div></div>
+   <div class="cert"><div class="ic">ML</div><div><h3>Machine Learning Using Python</h3><p>Simplilearn SkillUp · Sep 2026 · Code 10815516</p></div></div>
+   <div class="cert"><div class="ic">WEB</div><div><h3>100 Days of Code: Web Development Bootcamp</h3><p>Udemy · Academind (Maximilian Schwarzmüller) · 79.5 hours · Sep 2026</p><a href="https://ude.my/UC-2fa1957a-f7f6-4191-ab9a-352e8a138daf" target="_blank" rel="noopener">Verify →</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's work together</h2>
+   <p>I'm open to internships and junior roles in AI/ML and web development, in Cairo or remote. The fastest way to reach me is email.</p>
+  </div>
+  <div class="clist">
+   <div class="crow"><div><small>Email</small><strong>refa3y.work@gmail.com</strong></div><button type="button" data-copy="refa3y.work@gmail.com">Copy</button></div>
+   <div class="crow"><div><small>Phone / WhatsApp</small><strong>+20 107 070 4530</strong></div><button type="button" data-copy="+201070704530">Copy</button></div>
+   <div class="crow"><div><small>GitHub</small><strong>github.com/refa3ey</strong></div><a href="https://github.com/refa3ey" target="_blank" rel="noopener">Open</a></div>
+   <div class="crow"><div><small>LinkedIn</small><strong>linkedin.com/in/bilal-alrifai</strong></div><a href="https://www.linkedin.com/in/bilal-alrifai" target="_blank" rel="noopener">Open</a></div>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Bilal Mahmoud Alrifai · Built by hand, hosted on GitHub Pages</footer>
+
+<script>
+{
+ const s = document.getElementById('slides');
+ const go = d => s.scrollBy({left: d * s.clientWidth, behavior: 'smooth'});
+ document.getElementById('prev').addEventListener('click', () => go(-1));
+ document.getElementById('next').addEventListener('click', () => go(1));
+ s.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+ for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+   catch { b.textContent = 'Select & copy'; }
+   setTimeout(() => b.textContent = 'Copy', 1800);
+  });
+ }
+}
+</script>
+</body>
+</html>
